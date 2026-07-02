@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>URL Shortener</h1>
+    <% if (locals.ShortId) { %>
+        <p>URL Generated: http://localhost:8001/url/<%= ShortId %></p>
+    <% } %>
+    <div>
+        <form method="post" action="/url">
+            <label>Enter Your Original URL: </label>
+            <input type ="url" placeholder="https://example.com" name = "url"> 
+            <button type ="submit">Generate</button>
+        </form>
+    </div>
+    <div>
+        <% if (locals.url) { %>
+           <table>
+                <thead>
+                    <th>S.No.</th>
+                    <th>ShortID</th>
+                    <th>Redirect</th>
+                    <th>Clicks</th>
+                </thead>
+                <tbody>
+                    
+                        <% url.forEach((url ,idx) => { %>
+                            <tr>
+                                <td> 
+                                    <%= idx + 1 %>
+                                </td>
+                                <td> <%= url.ShortId %></td>
+                                <td> <%= url.redirectURL %></td>
+                                <td> <%= url.VisitHistory.length %></td>
+                            </tr>
+                        <% }) %>
+
+                </tbody>
+           </table>
+        <% } %>
+    </div>
+
+</body>
+</html>
